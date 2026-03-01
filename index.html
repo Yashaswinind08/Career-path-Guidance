@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Career Roadmap Platform</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                </svg>
+                <span>CareerPath</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <!-- Direct link to profile/dashboard page -->
+                <a id="navProfileLink" href="dashboard.html">View Profile</a>
+                <!-- Always open the profile form to change details -->
+                <a href="#" onclick="openProfileEditModal()">Change Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line-1">Bridge Your Studies</span>
+                <span class="title-line-2">To Your <span class="gradient-text">Dream Career</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                Get personalized career alignment analysis, skill gap insights, and a custom learning roadmap tailored to transform your current syllabus into career success.
+            </p>
+            <div class="hero-buttons">
+                <button id="startJourneyBtn" class="btn btn-primary" onclick="openProfileModal()">
+                    Start Your Journey
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-illustration">
+            <div class="floating-card card-1">
+                <div class="card-badge">Career Alignment</div>
+                <div class="card-score">78%</div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" style="width: 78%;"></div>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="card-content">
+                    <div class="skill-tag">React</div>
+                    <div class="skill-tag">Cloud AWS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why Choose Our Platform?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Career Alignment Score</h3>
+                    <p>Get a precise percentage showing how well your current syllabus matches your target career.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify critical missing skills with curated, free/low-cost learning resources and timelines.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Project-Based Learning</h3>
+                    <p>3 career-specific projects designed to build a professional portfolio while learning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Monthly Milestones</h3>
+                    <p>Track progress with monthly checkpoints, deliverables, and visual progress indicators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Your Profile</h3>
+                    <p>Tell us your current syllabus, target career, and learning timeframe.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get AI Analysis</h3>
+                    <p>Our AI computes alignment score and identifies skill gaps instantly.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Receive Roadmap</h3>
+                    <p>Download a personalized learning path with projects and resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            <h2>Create Your Profile</h2>
+            <form id="profileForm" onsubmit="submitProfile(event)">
+                <div class="form-group">
+                    <label>Current Syllabus (comma-separated topics)</label>
+                    <textarea id="syllabus" placeholder="e.g., Python, SQL, Pandas, Statistics" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Target Career</label>
+                    <input type="text" id="career" placeholder="e.g., Data Scientist" required>
+                </div>
+                <div class="form-group">
+                    <label>Education Level</label>
+                    <select id="level" required>
+                        <option value="">-- Select --</option>
+                        <option value="High School">High School</option>
+                        <option value="Diploma">Diploma</option>
+                        <option value="Bachelor's">Bachelor's Degree</option>
+                        <option value="Master's">Master's Degree</option>
+                        <option value="Bootcamp">Bootcamp Graduate</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Timeframe</label>
+                        <input type="text" id="timeframe" placeholder="e.g., 6 months" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Weekly Hours</label>
+                        <input type="number" id="weekly" min="1" max="100" placeholder="e.g., 12" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+                    Generate Roadmap
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AI-Powered Career Roadmap Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
